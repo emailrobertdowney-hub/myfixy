@@ -1,0 +1,433 @@
+Create a COMPLETE full-stack production-ready web platform called **MyFixY**.
+
+This must run inside a Replit environment and generate a fully working project including frontend, backend, database, and admin dashboard.
+
+The application allows visitors to browse services and submit project requests.
+
+IMPORTANT RULE:
+Visitors cannot create accounts.
+Only ADMIN users can log into the system.
+
+---
+
+PROJECT TYPE
+
+Full-stack web application
+
+---
+
+TECH STACK
+
+Framework: Next.js (App Router)
+Language: TypeScript
+Styling: Tailwind CSS
+Animation: Framer Motion
+Backend runtime: Node.js
+Database: PostgreSQL
+ORM: Prisma ORM
+Authentication: JWT admin authentication
+Validation: Zod
+Forms: React Hook Form
+Password hashing: bcrypt
+
+---
+
+REPLIT ENVIRONMENT REQUIREMENTS
+
+Create the following configuration:
+
+package.json
+tsconfig.json
+next.config.js
+tailwind.config.js
+prisma/schema.prisma
+.env.example
+README.md
+
+Include scripts in package.json:
+
+dev
+build
+start
+prisma:migrate
+test
+
+The app must run using:
+
+npm install
+npx prisma migrate dev
+npm run dev
+
+---
+
+PROJECT STRUCTURE
+
+Create the following folder structure.
+
+app/
+components/
+sections/
+services/
+admin/
+api/
+lib/
+middleware/
+prisma/
+tests/
+public/
+
+---
+
+PUBLIC WEBSITE
+
+Routes:
+
+/
+/services
+/services/[slug]
+/products
+/about
+/contact
+/book-service
+
+Homepage sections:
+
+Hero
+Services Overview
+Solutions
+How We Work
+Products
+Testimonials
+Call To Action
+Footer
+
+Hero headline:
+
+Build Smarter Digital Systems
+
+Hero description:
+
+MyFixY helps businesses and creators build digital platforms, automate operations, and scale with modern software.
+
+Buttons:
+
+Start a Project
+Explore Services
+
+---
+
+SERVICES PAGE
+
+Display service grid containing:
+
+Product Design
+Automation & AI
+Systems Architecture
+Product Engineering
+Data & Analytics
+Security & Compliance
+Graphic Design
+UI/UX Design
+Workflow Automation
+Systems Design
+Software Products
+Web Design
+App Development
+
+Each service card must contain:
+
+title
+description
+icon
+learn more button
+
+---
+
+SERVICE DETAIL PAGE
+
+/services/[slug]
+
+Include:
+
+description
+technologies
+timeline
+deliverables
+book service button
+
+---
+
+BOOK SERVICE PAGE
+
+Route:
+
+/book-service
+
+Create a form with fields:
+
+Name
+Email
+Phone
+Company
+Service Type
+Budget Range
+Timeline
+Project Description
+File Upload (optional)
+
+Submit to backend API.
+
+---
+
+CONTACT PAGE
+
+/contact
+
+Fields:
+
+Name
+Email
+Message
+
+---
+
+PRODUCTS PAGE
+
+Display internal tools:
+
+Stack
+Flowstate
+Groundwork
+
+---
+
+ADMIN DASHBOARD
+
+Routes:
+
+/admin/login
+/admin
+/admin/bookings
+/admin/projects
+/admin/messages
+/admin/services
+/admin/products
+/admin/analytics
+/admin/logs
+
+---
+
+ADMIN AUTHENTICATION
+
+Admin login page must contain:
+
+Email
+Password
+
+Authentication flow:
+
+validate credentials
+compare hashed password
+generate JWT
+store JWT in secure cookie
+protect admin routes with middleware
+
+---
+
+DATABASE
+
+Use PostgreSQL with Prisma ORM.
+
+Create schema:
+
+admins
+services
+bookings
+projects
+messages
+products
+analytics_events
+system_logs
+file_uploads
+
+Example table fields:
+
+admins:
+id
+email
+password_hash
+created_at
+
+services:
+id
+name
+slug
+description
+category
+price_range
+created_at
+
+bookings:
+id
+customer_name
+email
+phone
+company
+service_id
+budget
+timeline
+description
+status
+created_at
+
+messages:
+id
+name
+email
+message
+created_at
+
+---
+
+API ROUTES
+
+Create REST API endpoints.
+
+Public:
+
+POST /api/contact
+POST /api/bookings
+POST /api/projects
+GET /api/services
+GET /api/products
+
+Admin:
+
+POST /api/admin/login
+GET /api/admin/bookings
+PATCH /api/admin/bookings/:id
+GET /api/admin/messages
+POST /api/admin/services
+PATCH /api/admin/services/:id
+DELETE /api/admin/services/:id
+GET /api/admin/analytics
+GET /api/admin/logs
+
+---
+
+BUSINESS LOGIC
+
+Booking workflow:
+
+visitor selects service
+visitor submits booking form
+backend validates input
+booking stored in database
+admin receives notification
+
+Contact workflow:
+
+visitor submits message
+message stored
+admin views message in dashboard
+
+---
+
+FILE UPLOAD SYSTEM
+
+Allow optional file uploads on service requests.
+
+Store uploaded files in object storage compatible with S3 APIs.
+
+---
+
+EMAIL NOTIFICATIONS
+
+Send emails when:
+
+new booking request created
+new contact message submitted
+
+---
+
+ANALYTICS
+
+Track:
+
+page views
+service page visits
+form submissions
+
+Display analytics charts in admin dashboard.
+
+---
+
+LOGGING
+
+Log the following events:
+
+API requests
+server errors
+authentication attempts
+system warnings
+
+---
+
+SECURITY
+
+bcrypt password hashing
+JWT authentication
+rate limiting
+input validation
+CSRF protection
+input sanitization
+HTTPS enforcement
+
+---
+
+TESTING
+
+Add automated tests:
+
+API endpoint tests
+authentication tests
+form validation tests
+database tests
+
+---
+
+CI/CD
+
+Configure CI pipeline to:
+
+install dependencies
+run tests
+build application
+
+---
+
+PERFORMANCE
+
+Enable server side rendering
+optimize images
+lazy load heavy components
+cache API responses
+
+---
+
+OUTPUT REQUIREMENT
+
+Generate the COMPLETE working project repository including:
+
+frontend pages
+backend APIs
+database schema
+admin dashboard
+authentication
+analytics
+logging
+file uploads
+email notifications
+tests
+deployment configuration
+documentation

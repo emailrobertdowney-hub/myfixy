@@ -1,18 +1,22 @@
-# Workspace
+# MyFixY - Software Solutions Platform
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+Full-stack web application for MyFixY Software Solutions. Visitors can browse services, book projects, and contact the team. Only admins can log in to the dashboard.
 
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
 - **Node.js version**: 24
 - **Package manager**: pnpm
-- **TypeScript version**: 5.9
+- **Frontend**: React + Vite + TypeScript + Tailwind CSS + Framer Motion
+- **Routing**: Wouter
+- **Forms**: React Hook Form + Zod
+- **Charts**: Recharts (admin analytics)
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
+- **Authentication**: JWT (httpOnly cookie, admin-only)
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
@@ -20,77 +24,116 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ```text
 artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
+├── artifacts/
+│   ├── api-server/         # Express API server (all routes)
+│   └── myfixy/             # React frontend (public + admin)
+├── lib/
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
 │   ├── api-zod/            # Generated Zod schemas from OpenAPI
 │   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+├── scripts/
+│   └── src/seed.ts         # Database seeding script
+└── pnpm-workspace.yaml
 ```
 
-## TypeScript & Composite Projects
+## Public Pages
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+- `/` — Homepage with Hero, Services, How We Work, Products, Testimonials, CTA, Footer
+- `/services` — Services grid (13 services)
+- `/services/:slug` — Service detail with technologies, timeline, deliverables
+- `/products` — Products showcase (Stack, Flowstate, Groundwork)
+- `/about` — Company story, mission, values
+- `/contact` — Contact form (POST /api/contact)
+- `/book-service` — Booking form (POST /api/bookings)
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+## Admin Pages
 
-## Root Scripts
+All under `/admin` — protected by JWT authentication (httpOnly cookie)
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+- `/admin/login` — Login page
+- `/admin` — Dashboard with stats and recent activity
+- `/admin/bookings` — Manage bookings, update status
+- `/admin/messages` — View contact messages
+- `/admin/services` — CRUD services
+- `/admin/products` — CRUD products
+- `/admin/analytics` — Charts and analytics data
+- `/admin/logs` — System logs
 
-## Packages
+## Default Admin Credentials
 
-### `artifacts/api-server` (`@workspace/api-server`)
+- **Email**: admin@myfixy.com
+- **Password**: admin123
 
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
+**Change these in production!**
 
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+## Database Schema
 
-### `lib/db` (`@workspace/db`)
+- `admins` — Admin accounts with hashed passwords
+- `services` — 13 service offerings
+- `products` — 3 internal products (Stack, Flowstate, Groundwork)
+- `bookings` — Project booking requests from visitors
+- `messages` — Contact form messages
+- `analytics_events` — Page views and event tracking
+- `system_logs` — Server-side logging
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
+## API Routes
 
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
+### Public
+- `GET /api/healthz`
+- `GET /api/services`
+- `GET /api/services/:slug`
+- `GET /api/products`
+- `POST /api/bookings`
+- `POST /api/contact`
+- `POST /api/analytics/track`
 
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
+### Admin (JWT-protected)
+- `POST /api/admin/login`
+- `POST /api/admin/logout`
+- `GET /api/admin/me`
+- `GET /api/admin/bookings`
+- `PATCH /api/admin/bookings/:id`
+- `GET /api/admin/messages`
+- `GET /api/admin/services`
+- `POST /api/admin/services`
+- `PATCH /api/admin/services/:id`
+- `DELETE /api/admin/services/:id`
+- `GET /api/admin/products`
+- `POST /api/admin/products`
+- `PATCH /api/admin/products/:id`
+- `DELETE /api/admin/products/:id`
+- `GET /api/admin/analytics`
+- `GET /api/admin/logs`
 
-### `lib/api-spec` (`@workspace/api-spec`)
+## Development
 
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
+```bash
+# Install deps
+pnpm install
 
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
+# Push DB schema
+pnpm --filter @workspace/db run push
 
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
+# Seed database
+pnpm --filter @workspace/scripts run seed
 
-### `lib/api-zod` (`@workspace/api-zod`)
+# Start all services
+pnpm --filter @workspace/api-server run dev
+pnpm --filter @workspace/myfixy run dev
 
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
+# Regenerate API client after spec changes
+pnpm --filter @workspace/api-spec run codegen
+```
 
-### `lib/api-client-react` (`@workspace/api-client-react`)
+## Key Files
 
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+- `lib/api-spec/openapi.yaml` — API contract (source of truth)
+- `lib/db/src/schema/` — Drizzle table definitions
+- `artifacts/api-server/src/routes/` — Express route handlers
+- `artifacts/myfixy/src/pages/` — Frontend pages
+- `artifacts/myfixy/src/components/` — Shared components
+- `artifacts/api-server/src/lib/jwt.ts` — JWT sign/verify
+- `artifacts/api-server/src/lib/logger.ts` — DB-backed logging
+- `artifacts/api-server/src/middlewares/adminAuth.ts` — JWT middleware
+- `scripts/src/seed.ts` — Database seeder

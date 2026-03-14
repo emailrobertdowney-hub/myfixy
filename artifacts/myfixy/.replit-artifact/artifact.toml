@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MyFixY"
+version = "1.0.0"
+id = "artifacts/myfixy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21915
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/myfixy run dev"
+
+[services.env]
+PORT = "21915"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/myfixy", "run", "build"]
+publicDir = "artifacts/myfixy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

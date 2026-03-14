@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For premium page transitions and scroll animations"
+  "recharts": "For admin dashboard analytics visualization"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For Zod schema validation integration"
+  "date-fns": "For formatting dates in admin tables and UI"
+  "clsx": "For conditional tailwind classes"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/myfixy/public/images/hero-bg.png"
+    description: "Abstract 3D geometric shapes and lines flowing in a dark space, tech-forward, deep slate background with vibrant glowing orange accents and soft light leaks"
+    aspect_ratio: "16:9"
+  - path: "artifacts/myfixy/public/images/about-hero.png"
+    description: "Modern professional software engineering team collaborating in a futuristic dark-themed office with glowing orange holograms and sleek glass monitors"
+    aspect_ratio: "16:9"
+
+notes:
+  - API hooks are imported from @workspace/api-client-react as specified
+  - Admin authentication relies on cookie-based session established via /api/admin/login
