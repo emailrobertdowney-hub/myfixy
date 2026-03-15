@@ -32,12 +32,11 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
-              M
-            </div>
-            <span className="font-display font-bold text-2xl tracking-tight text-white">
-              MyFix<span className="text-primary">Y</span>
-            </span>
+            <img
+              src="/logo.png"
+              alt="MyFixY"
+              className="h-10 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-lg"
+            />
           </Link>
 
           {/* Desktop Nav */}
