@@ -1,4 +1,4 @@
-import { ReactNode } from "react"
+import { ReactNode, useEffect } from "react"
 import { Link, useLocation } from "wouter"
 import { useAdminMe, useAdminLogout } from "@workspace/api-client-react"
 import { motion } from "framer-motion"
@@ -25,7 +25,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   })
   const logoutMutation = useAdminLogout()
 
-  if (isLoading) {
+  useEffect(() => {
+    if (!isLoading && (isError || !user)) {
+      setLocation("/admin/login")
+    }
+  }, [isLoading, isError, user, setLocation])
+
+  if (isLoading || (!user && !isError)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
@@ -34,7 +40,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   if (isError || !user) {
-    setLocation("/admin/login")
     return null
   }
 
@@ -47,15 +52,11 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex bg-background text-foreground">
       {/* Sidebar */}
       <aside className="w-64 border-r border-white/5 bg-card hidden md:flex flex-col">
-        <div className="p-6">
+        <div className="p-6 border-b border-white/5">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-display font-bold">
-              M
-            </div>
-            <span className="font-display font-bold text-xl tracking-tight text-white">
-              Admin<span className="text-primary">Panel</span>
-            </span>
+            <img src="/logo.png" alt="MyFixY" className="h-9 w-auto object-contain" />
           </Link>
+          <p className="text-xs text-muted-foreground mt-2 font-medium uppercase tracking-wider">Admin Panel</p>
         </div>
         
         <nav className="flex-1 px-4 space-y-1">

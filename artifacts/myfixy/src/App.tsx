@@ -32,39 +32,57 @@ const queryClient = new QueryClient()
 function Router() {
   return (
     <Switch>
-      {/* Admin Login Route (No layout) */}
+      {/* ── Admin Login (no layout) ── */}
       <Route path="/admin/login" component={AdminLogin} />
 
-      {/* Admin Protected Routes (AdminLayout) */}
-      <Route path="/admin*">
-        <AdminLayout>
-          <Switch>
-            <Route path="/admin" component={AdminDashboard} />
-            <Route path="/admin/bookings" component={AdminBookings} />
-            <Route path="/admin/messages" component={AdminMessages} />
-            <Route path="/admin/services" component={AdminServices} />
-            <Route path="/admin/products" component={AdminProducts} />
-            <Route path="/admin/analytics" component={AdminAnalytics} />
-            <Route path="/admin/logs" component={AdminLogs} />
-          </Switch>
-        </AdminLayout>
+      {/* ── Admin Protected Routes (flat, each wrapped in AdminLayout) ── */}
+      <Route path="/admin/bookings">
+        <AdminLayout><AdminBookings /></AdminLayout>
+      </Route>
+      <Route path="/admin/messages">
+        <AdminLayout><AdminMessages /></AdminLayout>
+      </Route>
+      <Route path="/admin/services">
+        <AdminLayout><AdminServices /></AdminLayout>
+      </Route>
+      <Route path="/admin/products">
+        <AdminLayout><AdminProducts /></AdminLayout>
+      </Route>
+      <Route path="/admin/analytics">
+        <AdminLayout><AdminAnalytics /></AdminLayout>
+      </Route>
+      <Route path="/admin/logs">
+        <AdminLayout><AdminLogs /></AdminLayout>
+      </Route>
+      <Route path="/admin">
+        <AdminLayout><AdminDashboard /></AdminLayout>
       </Route>
 
-      {/* Public Routes (PublicLayout) */}
-      <Route path="*">
-        <PublicLayout>
-          <Switch>
-            <Route path="/" component={Home} />
-            <Route path="/services" component={Services} />
-            <Route path="/services/:slug" component={ServiceDetail} />
-            <Route path="/products" component={Products} />
-            <Route path="/about" component={About} />
-            <Route path="/contact" component={Contact} />
-            <Route path="/book-service" component={BookService} />
-            <Route component={NotFound} />
-          </Switch>
-        </PublicLayout>
+      {/* ── Public Routes (each wrapped in PublicLayout) ── */}
+      <Route path="/services/:slug">
+        <PublicLayout><ServiceDetail /></PublicLayout>
       </Route>
+      <Route path="/services">
+        <PublicLayout><Services /></PublicLayout>
+      </Route>
+      <Route path="/products">
+        <PublicLayout><Products /></PublicLayout>
+      </Route>
+      <Route path="/about">
+        <PublicLayout><About /></PublicLayout>
+      </Route>
+      <Route path="/contact">
+        <PublicLayout><Contact /></PublicLayout>
+      </Route>
+      <Route path="/book-service">
+        <PublicLayout><BookService /></PublicLayout>
+      </Route>
+      <Route path="/">
+        <PublicLayout><Home /></PublicLayout>
+      </Route>
+
+      {/* ── 404 ── */}
+      <Route component={NotFound} />
     </Switch>
   )
 }
