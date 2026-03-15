@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <img src="/logo.png" alt="MyFixY" className="h-10 w-auto object-contain" />
+              <img src="/logo.png" alt="MyFixY" className="h-14 w-auto object-contain" />
             </Link>
             <p className="text-muted-foreground max-w-sm">
               Building smarter digital systems. We help businesses and creators scale with modern software solutions and intelligent automation.

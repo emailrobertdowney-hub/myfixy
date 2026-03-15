@@ -37,7 +37,7 @@ export function Navbar() {
             <img
               src="/logo.png"
               alt="MyFixY"
-              className="h-10 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-lg"
+              className="h-14 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-lg"
             />
           </Link>
 

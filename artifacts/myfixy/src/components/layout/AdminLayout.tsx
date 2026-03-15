@@ -56,7 +56,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       {/* Logo */}
       <div className="p-6 border-b border-white/5">
         <Link href="/admin" className="flex items-center gap-2">
-          <img src="/logo.png" alt="MyFixY" className="h-9 w-auto object-contain" />
+          <img src="/logo.png" alt="MyFixY" className="h-12 w-auto object-contain" />
         </Link>
         <p className="text-xs text-muted-foreground mt-2 font-medium uppercase tracking-wider">Admin Panel</p>
       </div>

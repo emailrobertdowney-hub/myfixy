@@ -1,6 +1,6 @@
 import { Link } from "wouter"
 import { motion } from "framer-motion"
-import { ArrowRight, Zap, Shield, Code, Cpu } from "lucide-react"
+import { ArrowRight, Zap, Shield, Code } from "lucide-react"
 import { useGetServices } from "@workspace/api-client-react"
 
 export function Home() {
@@ -55,6 +55,7 @@ export function Home() {
       <section className="py-24 bg-card relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
+            <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">What We Do</p>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">Featured Services</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">Discover how we can transform your business with our core offerings.</p>
           </div>
@@ -67,23 +68,43 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass-panel p-8 rounded-2xl group hover:border-primary/50 transition-colors"
               >
-                <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
-                  <Cpu className="w-7 h-7" />
-                </div>
-                <h3 className="text-2xl font-bold text-foreground mb-3">{service.name}</h3>
-                <p className="text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="text-primary font-semibold flex items-center gap-2 group-hover:gap-3 transition-all"
-                >
-                  Learn more <ArrowRight className="w-4 h-4" />
+                <Link href={`/services/${service.slug}`} className="block group">
+                  <div className="relative rounded-2xl overflow-hidden border border-border hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10">
+                    {/* Service image */}
+                    <div className="relative h-52 overflow-hidden">
+                      <img
+                        src={`/images/service-${service.slug}.png`}
+                        alt={service.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = "none"
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-semibold">
+                          {service.category}
+                        </span>
+                      </div>
+                    </div>
+                    {/* Card body */}
+                    <div className="bg-card p-6">
+                      <h3 className="text-xl font-bold text-foreground mb-2">{service.name}</h3>
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{service.description}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-medium text-muted-foreground">{service.priceRange}</span>
+                        <span className="text-primary font-semibold flex items-center gap-1.5 text-sm group-hover:gap-2.5 transition-all">
+                          Details <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </Link>
               </motion.div>
             )) : (
               [1, 2, 3].map(i => (
-                <div key={i} className="h-64 rounded-2xl bg-secondary/50 animate-pulse" />
+                <div key={i} className="h-80 rounded-2xl bg-secondary/50 animate-pulse" />
               ))
             )}
           </div>
