@@ -9,12 +9,18 @@ export function ServiceDetail() {
     query: { retry: false }
   })
 
-  if (isLoading) return <div className="min-h-[60vh] flex items-center justify-center"><div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"/></div>
-  
+  if (isLoading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    )
+  }
+
   if (isError || !service) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-3xl font-bold text-white mb-4">Service not found</h2>
+        <h2 className="text-3xl font-bold text-foreground mb-4">Service not found</h2>
         <p className="text-muted-foreground mb-8">The service you're looking for doesn't exist.</p>
         <Link href="/services" className="text-primary hover:underline">Back to Services</Link>
       </div>
@@ -27,45 +33,45 @@ export function ServiceDetail() {
         <Link href="/services" className="text-primary hover:underline mb-8 inline-block font-medium">
           ← Back to all services
         </Link>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           <div className="lg:col-span-2">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-slate-300 mb-6">
+              <div className="inline-flex items-center px-3 py-1 rounded-full bg-secondary border border-border text-sm font-medium text-muted-foreground mb-6">
                 {service.category}
               </div>
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6">
                 {service.name}
               </h1>
-              <p className="text-xl text-slate-400 mb-12 leading-relaxed">
+              <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
                 {service.description}
               </p>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
               className="mb-12"
             >
-              <h3 className="text-2xl font-display font-bold text-white mb-6 flex items-center gap-2">
+              <h3 className="text-2xl font-display font-bold text-foreground mb-6 flex items-center gap-2">
                 <Layers className="text-primary" /> Core Deliverables
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {service.deliverables.map((item, i) => (
                   <div key={i} className="flex items-start gap-3 glass-panel p-4 rounded-xl">
                     <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                    <span className="text-slate-300">{item}</span>
+                    <span className="text-foreground">{item}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             >
-              <h3 className="text-2xl font-display font-bold text-white mb-6">Technologies We Use</h3>
+              <h3 className="text-2xl font-display font-bold text-foreground mb-6">Technologies We Use</h3>
               <div className="flex flex-wrap gap-3">
                 {service.technologies.map((tech, i) => (
-                  <span key={i} className="px-4 py-2 rounded-lg bg-card border border-white/5 text-sm font-medium text-slate-300">
+                  <span key={i} className="px-4 py-2 rounded-lg bg-secondary border border-border text-sm font-medium text-foreground">
                     {tech}
                   </span>
                 ))}
@@ -74,37 +80,37 @@ export function ServiceDetail() {
           </div>
 
           <div className="lg:col-span-1">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}
               className="sticky top-32 glass-panel p-8 rounded-2xl border-t-4 border-t-primary"
             >
-              <h3 className="text-2xl font-display font-bold text-white mb-6">Project Details</h3>
-              
+              <h3 className="text-2xl font-display font-bold text-foreground mb-6">Project Details</h3>
+
               <div className="space-y-6 mb-8">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
                     <DollarSign className="w-6 h-6 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground font-medium">Estimated Investment</p>
-                    <p className="text-lg font-bold text-white">{service.priceRange}</p>
+                    <p className="text-lg font-bold text-foreground">{service.priceRange}</p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
                     <Clock className="w-6 h-6 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground font-medium">Typical Timeline</p>
-                    <p className="text-lg font-bold text-white">{service.timeline}</p>
+                    <p className="text-lg font-bold text-foreground">{service.timeline}</p>
                   </div>
                 </div>
               </div>
 
-              <Link 
+              <Link
                 href={`/book-service?serviceId=${service.id}`}
-                className="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-primary to-orange-600 text-white shadow-lg hover:shadow-primary/40 flex items-center justify-center gap-2 transition-all hover:-translate-y-1"
+                className="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-primary to-orange-600 text-primary-foreground shadow-lg hover:shadow-primary/40 flex items-center justify-center gap-2 transition-all hover:-translate-y-1"
               >
                 Book This Service <ArrowRight className="w-5 h-5" />
               </Link>

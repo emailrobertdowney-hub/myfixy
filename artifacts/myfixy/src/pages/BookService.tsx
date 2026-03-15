@@ -35,10 +35,8 @@ export function BookService() {
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search)
-    const sid = search.get('serviceId')
-    if (sid) {
-      form.setValue('serviceId', parseInt(sid, 10))
-    }
+    const sid = search.get("serviceId")
+    if (sid) form.setValue("serviceId", parseInt(sid, 10))
   }, [form])
 
   const onSubmit = async (data: BookingFormValues) => {
@@ -46,84 +44,64 @@ export function BookService() {
       await createBooking({ data })
       alert("Booking request submitted successfully! We will contact you soon.")
       setLocation("/")
-    } catch (err) {
+    } catch {
       alert("Failed to submit booking. Please try again.")
     }
   }
+
+  const inputClass = "w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+  const selectClass = inputClass + " appearance-none"
+  const labelClass = "text-sm font-medium text-foreground"
 
   return (
     <div className="py-12 md:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Start a Project</h1>
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">Start a Project</h1>
           <p className="text-lg text-muted-foreground">Tell us about your needs and we'll craft the perfect solution.</p>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           className="glass-panel p-8 md:p-10 rounded-3xl"
         >
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Full Name</label>
-                <input 
-                  {...form.register("customerName")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="John Doe"
-                />
+                <label className={labelClass}>Full Name</label>
+                <input {...form.register("customerName")} className={inputClass} placeholder="John Doe" />
                 {form.formState.errors.customerName && <p className="text-destructive text-xs">{form.formState.errors.customerName.message}</p>}
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Email Address</label>
-                <input 
-                  {...form.register("email")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="john@example.com"
-                />
+                <label className={labelClass}>Email Address</label>
+                <input {...form.register("email")} className={inputClass} placeholder="john@example.com" />
                 {form.formState.errors.email && <p className="text-destructive text-xs">{form.formState.errors.email.message}</p>}
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Phone Number</label>
-                <input 
-                  {...form.register("phone")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="+1 (555) 000-0000"
-                />
+                <label className={labelClass}>Phone Number</label>
+                <input {...form.register("phone")} className={inputClass} placeholder="+1 (555) 000-0000" />
                 {form.formState.errors.phone && <p className="text-destructive text-xs">{form.formState.errors.phone.message}</p>}
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Company Name</label>
-                <input 
-                  {...form.register("company")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="Acme Corp"
-                />
+                <label className={labelClass}>Company Name</label>
+                <input {...form.register("company")} className={inputClass} placeholder="Acme Corp" />
                 {form.formState.errors.company && <p className="text-destructive text-xs">{form.formState.errors.company.message}</p>}
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-300">Service Needed</label>
-              <select 
-                {...form.register("serviceId")}
-                className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all appearance-none"
-              >
+              <label className={labelClass}>Service Needed</label>
+              <select {...form.register("serviceId")} className={selectClass}>
                 <option value={0}>Select a service...</option>
-                {services?.map(s => (
-                  <option key={s.id} value={s.id}>{s.name}</option>
-                ))}
+                {services?.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
               </select>
               {form.formState.errors.serviceId && <p className="text-destructive text-xs">{form.formState.errors.serviceId.message}</p>}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Budget Range</label>
-                <select 
-                  {...form.register("budget")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all appearance-none"
-                >
+                <label className={labelClass}>Budget Range</label>
+                <select {...form.register("budget")} className={selectClass}>
                   <option value="">Select range...</option>
                   <option value="Under $5K">Under $5K</option>
                   <option value="$5K-$15K">$5K-$15K</option>
@@ -133,11 +111,8 @@ export function BookService() {
                 {form.formState.errors.budget && <p className="text-destructive text-xs">{form.formState.errors.budget.message}</p>}
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Desired Timeline</label>
-                <select 
-                  {...form.register("timeline")}
-                  className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all appearance-none"
-                >
+                <label className={labelClass}>Desired Timeline</label>
+                <select {...form.register("timeline")} className={selectClass}>
                   <option value="">Select timeline...</option>
                   <option value="ASAP">ASAP</option>
                   <option value="1-3 months">1-3 months</option>
@@ -149,20 +124,20 @@ export function BookService() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-300">Project Description</label>
-              <textarea 
+              <label className={labelClass}>Project Description</label>
+              <textarea
                 {...form.register("description")}
                 rows={5}
-                className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                className={inputClass + " resize-none"}
                 placeholder="Tell us about your goals, current challenges, and what you hope to achieve..."
               />
               {form.formState.errors.description && <p className="text-destructive text-xs">{form.formState.errors.description.message}</p>}
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={isPending}
-              className="w-full py-4 rounded-xl font-bold bg-primary text-white shadow-lg hover:shadow-primary/40 transition-all hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full py-4 rounded-xl font-bold bg-primary text-primary-foreground shadow-lg hover:shadow-primary/40 transition-all hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {isPending ? <Loader2 className="w-6 h-6 animate-spin" /> : "Submit Request"}
             </button>

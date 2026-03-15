@@ -12,41 +12,37 @@ export function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`} 
-            alt="Hero Background" 
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+            alt="Hero Background"
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
         </div>
-        
+
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8">
               <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-slate-300">Modern Digital Solutions</span>
+              <span className="text-sm font-medium text-muted-foreground">Modern Digital Solutions</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-extrabold text-foreground mb-6 leading-tight">
               Build <span className="text-gradient">Smarter</span> <br className="hidden md:block" />
               Digital Systems
             </h1>
-            <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
               MyFixY helps businesses and creators build digital platforms, automate operations, and scale with modern software architecture.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link 
-                href="/book-service" 
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-primary text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-1 transition-all duration-300 text-lg flex items-center justify-center gap-2"
+              <Link
+                href="/book-service"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-1 transition-all duration-300 text-lg flex items-center justify-center gap-2"
               >
                 Start a Project <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link 
-                href="/services" 
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 text-lg flex items-center justify-center"
+              <Link
+                href="/services"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:-translate-y-1 transition-all duration-300 text-lg flex items-center justify-center"
               >
                 Explore Services
               </Link>
@@ -59,13 +55,13 @@ export function Home() {
       <section className="py-24 bg-card relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">Featured Services</h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">Featured Services</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">Discover how we can transform your business with our core offerings.</p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {featuredServices.length > 0 ? featuredServices.map((service, i) => (
-              <motion.div 
+              <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -76,24 +72,23 @@ export function Home() {
                 <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
                   <Cpu className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3">{service.name}</h3>
+                <h3 className="text-2xl font-bold text-foreground mb-3">{service.name}</h3>
                 <p className="text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                <Link 
-                  href={`/services/${service.slug}`} 
+                <Link
+                  href={`/services/${service.slug}`}
                   className="text-primary font-semibold flex items-center gap-2 group-hover:gap-3 transition-all"
                 >
                   Learn more <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>
             )) : (
-              // Skeletons if loading
-              [1,2,3].map(i => (
-                <div key={i} className="h-64 rounded-2xl bg-white/5 animate-pulse" />
+              [1, 2, 3].map(i => (
+                <div key={i} className="h-64 rounded-2xl bg-secondary/50 animate-pulse" />
               ))
             )}
           </div>
           <div className="mt-12 text-center">
-            <Link href="/services" className="text-white hover:text-primary font-medium transition-colors">
+            <Link href="/services" className="text-foreground hover:text-primary font-medium transition-colors">
               View all services →
             </Link>
           </div>
@@ -101,11 +96,11 @@ export function Home() {
       </section>
 
       {/* Why Us Section */}
-      <section className="py-24 bg-background border-t border-white/5">
+      <section className="py-24 bg-background border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">Built for scale. Designed for humans.</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">Built for scale. Designed for humans.</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 We don't just write code. We architect solutions that solve real business problems, reduce manual work, and delight your users.
               </p>
@@ -116,11 +111,11 @@ export function Home() {
                   { icon: Code, title: "Modern Stack", desc: "Using the latest technologies for maximum scalability." }
                 ].map((feature, idx) => (
                   <li key={idx} className="flex gap-4">
-                    <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center shrink-0">
                       <feature.icon className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-lg mb-1">{feature.title}</h4>
+                      <h4 className="text-foreground font-bold text-lg mb-1">{feature.title}</h4>
                       <p className="text-muted-foreground">{feature.desc}</p>
                     </div>
                   </li>
@@ -129,12 +124,12 @@ export function Home() {
             </div>
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-orange-400 rounded-2xl blur opacity-20" />
-              <div className="relative bg-card border border-white/10 rounded-2xl p-8 aspect-square flex flex-col justify-center items-center text-center">
-                <div className="text-6xl font-display font-bold text-white mb-2">99%</div>
+              <div className="relative bg-card border border-border rounded-2xl p-8 aspect-square flex flex-col justify-center items-center text-center">
+                <div className="text-6xl font-display font-bold text-foreground mb-2">99%</div>
                 <div className="text-primary font-medium mb-8">Client Satisfaction</div>
-                <div className="text-6xl font-display font-bold text-white mb-2">2x</div>
+                <div className="text-6xl font-display font-bold text-foreground mb-2">2x</div>
                 <div className="text-primary font-medium mb-8">Faster Delivery</div>
-                <div className="text-6xl font-display font-bold text-white mb-2">24/7</div>
+                <div className="text-6xl font-display font-bold text-foreground mb-2">24/7</div>
                 <div className="text-primary font-medium">Support & Monitoring</div>
               </div>
             </div>
@@ -146,11 +141,11 @@ export function Home() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/10" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">Ready to transform your ideas into reality?</h2>
-          <p className="text-xl text-slate-300 mb-10">Let's discuss how we can help your business grow with custom software solutions.</p>
-          <Link 
-            href="/contact" 
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-white text-background font-bold text-lg hover:scale-105 transition-transform"
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6">Ready to transform your ideas into reality?</h2>
+          <p className="text-xl text-muted-foreground mb-10">Let's discuss how we can help your business grow with custom software solutions.</p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-lg hover:scale-105 transition-transform"
           >
             Get in Touch
           </Link>

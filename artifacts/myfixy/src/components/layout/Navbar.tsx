@@ -28,7 +28,7 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled ? "bg-background/80 backdrop-blur-md border-white/10 py-3 shadow-lg" : "bg-transparent py-5"
+        isScrolled ? "bg-background/90 backdrop-blur-md border-border py-3 shadow-lg" : "bg-transparent py-5"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +49,7 @@ export function Navbar() {
                 href={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary relative",
-                  location === link.href ? "text-white" : "text-muted-foreground"
+                  location === link.href ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 {link.name}
@@ -61,6 +61,7 @@ export function Navbar() {
                 )}
               </Link>
             ))}
+
             {/* Theme toggle */}
             <button
               onClick={toggle}
@@ -79,13 +80,22 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Mobile Toggle */}
-          <button
-            className="md:hidden p-2 text-muted-foreground hover:text-white transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile right side: theme toggle + hamburger */}
+          <div className="md:hidden flex items-center gap-1">
+            <button
+              onClick={toggle}
+              aria-label="Toggle theme"
+              className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
+            >
+              {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
+            <button
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -96,7 +106,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-card border-b border-white/10 overflow-hidden"
+            className="md:hidden bg-card border-b border-border overflow-hidden"
           >
             <div className="px-4 py-6 space-y-4 flex flex-col">
               {NAV_LINKS.map((link) => (
@@ -106,13 +116,15 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "text-lg font-medium p-2 rounded-lg transition-colors",
-                    location === link.href ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-white/5 hover:text-white"
+                    location === link.href
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   )}
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-4 mt-2 border-t border-white/5">
+              <div className="pt-4 mt-2 border-t border-border">
                 <Link
                   href="/book-service"
                   onClick={() => setMobileMenuOpen(false)}
