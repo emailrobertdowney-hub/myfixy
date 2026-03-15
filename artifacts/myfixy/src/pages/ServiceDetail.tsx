@@ -39,8 +39,8 @@ export function ServiceDetail() {
             (e.target as HTMLImageElement).style.display = "none"
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-slate-900/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 to-transparent" />
 
         {/* Breadcrumb + title overlaid on image */}
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12 max-w-7xl mx-auto">
