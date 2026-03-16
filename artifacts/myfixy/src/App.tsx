@@ -16,6 +16,8 @@ import { Products } from "./pages/Products"
 import { About } from "./pages/About"
 import { Contact } from "./pages/Contact"
 import { BookService } from "./pages/BookService"
+import { PrivacyPolicy } from "./pages/PrivacyPolicy"
+import { TermsOfService } from "./pages/TermsOfService"
 
 // Admin Pages
 import { AdminLogin } from "./pages/admin/Login"
@@ -76,6 +78,12 @@ function Router() {
       </Route>
       <Route path="/book-service">
         <PublicLayout><BookService /></PublicLayout>
+      </Route>
+      <Route path="/privacy-policy">
+        <PublicLayout><PrivacyPolicy /></PublicLayout>
+      </Route>
+      <Route path="/terms-of-service">
+        <PublicLayout><TermsOfService /></PublicLayout>
       </Route>
       <Route path="/">
         <PublicLayout><Home /></PublicLayout>
