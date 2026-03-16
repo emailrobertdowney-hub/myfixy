@@ -2,6 +2,8 @@ import { ReactNode } from "react"
 import { Navbar } from "./Navbar"
 import { Footer } from "./Footer"
 import { ScrollToTop } from "../ScrollToTop"
+import { CookieBanner } from "../CookieBanner"
+import { BackToTop } from "../BackToTop"
 import { motion } from "framer-motion"
 
 export function PublicLayout({ children }: { children: ReactNode }) {
@@ -18,6 +20,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         {children}
       </motion.main>
       <Footer />
+      <CookieBanner />
+      <BackToTop />
     </div>
   )
 }

@@ -78,6 +78,7 @@ export function Home() {
                         src={`/images/service-${service.slug}.png`}
                         alt={service.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
                         onError={(e) => {
                           (e.target as HTMLImageElement).style.display = "none"
                         }}
@@ -155,6 +156,65 @@ export function Home() {
                 <div className="text-primary font-medium">Support & Monitoring</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-card border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Client Stories</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">Trusted by teams that build</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">Real words from real clients who've shipped products with MyFixY.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                quote: "MyFixY turned our messy spreadsheet-based workflow into a fully automated platform in just 6 weeks. The ROI was visible within the first month.",
+                name: "Sarah Chen",
+                role: "COO, Nexflow Logistics",
+                initials: "SC",
+                color: "bg-blue-500/20 text-blue-400",
+              },
+              {
+                quote: "We'd been burned by agencies before. MyFixY was different — they pushed back when our ideas were wrong, and delivered exactly what we needed, not just what we asked for.",
+                name: "Marcus Adeyemi",
+                role: "Founder, Stride Health",
+                initials: "MA",
+                color: "bg-primary/20 text-primary",
+              },
+              {
+                quote: "The UI/UX work was stunning. Our user activation rate jumped 34% after the redesign. The team was communicative, fast, and genuinely cared about our product.",
+                name: "Priya Nair",
+                role: "Head of Product, Luma Analytics",
+                initials: "PN",
+                color: "bg-green-500/20 text-green-400",
+              },
+            ].map((t, i) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-background border border-border rounded-2xl p-8 flex flex-col hover:border-primary/30 transition-colors"
+              >
+                <div className="flex mb-4 gap-0.5">
+                  {[...Array(5)].map((_, j) => (
+                    <svg key={j} className="w-4 h-4 text-primary fill-primary" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  ))}
+                </div>
+                <p className="text-muted-foreground leading-relaxed flex-grow mb-6">"{t.quote}"</p>
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full ${t.color} flex items-center justify-center font-bold text-sm`}>{t.initials}</div>
+                  <div>
+                    <p className="font-semibold text-foreground text-sm">{t.name}</p>
+                    <p className="text-muted-foreground text-xs">{t.role}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

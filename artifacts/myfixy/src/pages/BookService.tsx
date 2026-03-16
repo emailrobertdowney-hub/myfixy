@@ -1,11 +1,11 @@
-import { useEffect } from "react"
-import { useLocation } from "wouter"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { useGetServices, useCreateBooking } from "@workspace/api-client-react"
-import { Loader2 } from "lucide-react"
+import { Loader2, CheckCircle2, ArrowRight } from "lucide-react"
+import { Link } from "wouter"
 
 const bookingSchema = z.object({
   customerName: z.string().min(2, "Name is required"),
@@ -21,9 +21,9 @@ const bookingSchema = z.object({
 type BookingFormValues = z.infer<typeof bookingSchema>
 
 export function BookService() {
-  const [_, setLocation] = useLocation()
   const { data: services } = useGetServices()
   const { mutateAsync: createBooking, isPending } = useCreateBooking()
+  const [submitted, setSubmitted] = useState(false)
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
@@ -42,10 +42,10 @@ export function BookService() {
   const onSubmit = async (data: BookingFormValues) => {
     try {
       await createBooking({ data })
-      alert("Booking request submitted successfully! We will contact you soon.")
-      setLocation("/")
+      setSubmitted(true)
+      form.reset()
     } catch {
-      alert("Failed to submit booking. Please try again.")
+      form.setError("root", { message: "Failed to submit booking. Please try again." })
     }
   }
 
@@ -61,7 +61,34 @@ export function BookService() {
           <p className="text-lg text-muted-foreground">Tell us about your needs and we'll craft the perfect solution.</p>
         </div>
 
+        <AnimatePresence mode="wait">
+        {submitted ? (
+          <motion.div
+            key="success"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="glass-panel p-10 md:p-14 rounded-3xl flex flex-col items-center text-center"
+          >
+            <div className="w-20 h-20 rounded-full bg-green-500/15 flex items-center justify-center text-green-400 mb-6">
+              <CheckCircle2 className="w-10 h-10" />
+            </div>
+            <h2 className="text-3xl font-display font-bold text-foreground mb-3">Request Received!</h2>
+            <p className="text-muted-foreground text-lg mb-2 max-w-sm">
+              Thanks for reaching out. Our team will review your project and get back to you within 1 business day.
+            </p>
+            <p className="text-sm text-muted-foreground mb-10">Check your inbox — we'll send a confirmation to your email shortly.</p>
+            <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs">
+              <Link href="/" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-all">
+                Back to Home <ArrowRight className="w-4 h-4" />
+              </Link>
+              <button onClick={() => setSubmitted(false)} className="flex-1 px-6 py-3 border border-border text-foreground rounded-xl font-medium hover:border-primary/40 transition-colors">
+                New Request
+              </button>
+            </div>
+          </motion.div>
+        ) : (
         <motion.div
+          key="form"
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           className="glass-panel p-8 md:p-10 rounded-3xl"
         >
@@ -134,6 +161,9 @@ export function BookService() {
               {form.formState.errors.description && <p className="text-destructive text-xs">{form.formState.errors.description.message}</p>}
             </div>
 
+            {form.formState.errors.root && (
+              <p className="text-destructive text-sm bg-destructive/10 px-4 py-3 rounded-xl">{form.formState.errors.root.message}</p>
+            )}
             <button
               type="submit"
               disabled={isPending}
@@ -143,6 +173,8 @@ export function BookService() {
             </button>
           </form>
         </motion.div>
+        )}
+        </AnimatePresence>
       </div>
     </div>
   )

@@ -1,4 +1,5 @@
-import { motion } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
+import { motion, useInView } from "framer-motion"
 import { Link } from "wouter"
 import { Lightbulb, Handshake, ShieldCheck, Zap, ArrowRight, Users, Star, CheckCircle } from "lucide-react"
 
@@ -9,11 +10,31 @@ const fade = (delay = 0) => ({
   transition: { duration: 0.55, delay },
 })
 
+function CountUp({ to, suffix = "", duration = 1800 }: { to: number; suffix?: string; duration?: number }) {
+  const [count, setCount] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+
+  useEffect(() => {
+    if (!inView) return
+    let start = 0
+    const step = Math.ceil(to / (duration / 16))
+    const timer = setInterval(() => {
+      start = Math.min(start + step, to)
+      setCount(start)
+      if (start >= to) clearInterval(timer)
+    }, 16)
+    return () => clearInterval(timer)
+  }, [inView, to, duration])
+
+  return <span ref={ref}>{count}{suffix}</span>
+}
+
 const STATS = [
-  { value: "150+", label: "Projects Delivered" },
-  { value: "8+", label: "Years of Experience" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "40+", label: "Enterprise Clients" },
+  { to: 150, suffix: "+", label: "Projects Delivered" },
+  { to: 8, suffix: "+", label: "Years of Experience" },
+  { to: 98, suffix: "%", label: "Client Satisfaction" },
+  { to: 40, suffix: "+", label: "Enterprise Clients" },
 ]
 
 const VALUES = [
@@ -79,7 +100,9 @@ export function About() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map((s, i) => (
             <motion.div key={s.label} {...fade(i * 0.08)}>
-              <p className="text-4xl font-display font-extrabold text-primary mb-1">{s.value}</p>
+              <p className="text-4xl font-display font-extrabold text-primary mb-1">
+                <CountUp to={s.to} suffix={s.suffix} />
+              </p>
               <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
             </motion.div>
           ))}
