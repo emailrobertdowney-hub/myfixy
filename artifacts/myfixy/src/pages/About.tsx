@@ -9,17 +9,18 @@ export function About() {
           alt="About Us"
           className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
           <motion.h1
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-display font-bold text-foreground mb-6"
+            className="text-5xl md:text-7xl font-display font-bold text-white mb-6"
           >
             We Are <span className="text-primary">MyFixY</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="text-xl text-muted-foreground"
+            className="text-xl text-white/80"
           >
             Engineering excellence, design thinking, and relentless innovation.
           </motion.p>

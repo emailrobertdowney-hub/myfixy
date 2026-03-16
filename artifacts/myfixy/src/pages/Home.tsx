@@ -17,20 +17,21 @@ export function Home() {
             alt="Hero Background"
             className="w-full h-full object-cover opacity-40"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8">
               <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-muted-foreground">Modern Digital Solutions</span>
+              <span className="text-sm font-medium text-white/80">Modern Digital Solutions</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-display font-extrabold text-foreground mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight">
               Build <span className="text-gradient">Smarter</span> <br className="hidden md:block" />
               Digital Systems
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-white/75 mb-10 max-w-2xl mx-auto leading-relaxed">
               MyFixY helps businesses and creators build digital platforms, automate operations, and scale with modern software architecture.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
