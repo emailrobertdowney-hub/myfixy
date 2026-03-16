@@ -1,28 +1,34 @@
 import { useAdminGetAnalytics } from "@workspace/api-client-react"
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts"
 
-const COLORS = ['#f97316', '#3b82f6', '#10b981', '#ef4444', '#8b5cf6'];
+const COLORS = ['#f97316', '#3b82f6', '#10b981', '#ef4444', '#8b5cf6']
 
 export function AdminAnalytics() {
   const { data: analytics, isLoading } = useAdminGetAnalytics()
 
-  if (isLoading || !analytics) return <div className="animate-pulse h-96 bg-white/5 rounded-2xl" />
+  if (isLoading || !analytics) return <div className="animate-pulse h-96 bg-muted/30 rounded-2xl" />
 
   return (
     <div>
-      <h1 className="text-3xl font-display font-bold text-white mb-8">Analytics Data</h1>
-      
+      <h1 className="text-3xl font-display font-bold text-foreground mb-8">Analytics Data</h1>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="glass-panel p-6 rounded-2xl">
-          <h3 className="text-xl font-bold text-white mb-6">Events By Type</h3>
+        <div className="bg-card border border-border p-6 rounded-2xl">
+          <h3 className="text-xl font-bold text-foreground mb-6">Events By Type</h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics.eventsByType}>
-                <XAxis dataKey="eventType" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
-                  itemStyle={{ color: '#fff' }}
+                <XAxis dataKey="eventType" stroke="currentColor" className="text-muted-foreground" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="currentColor" className="text-muted-foreground" fontSize={12} tickLine={false} axisLine={false} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--card))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px',
+                    color: 'hsl(var(--foreground))',
+                  }}
+                  itemStyle={{ color: 'hsl(var(--foreground))' }}
+                  labelStyle={{ color: 'hsl(var(--muted-foreground))' }}
                 />
                 <Bar dataKey="count" fill="#f97316" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -30,8 +36,8 @@ export function AdminAnalytics() {
           </div>
         </div>
 
-        <div className="glass-panel p-6 rounded-2xl">
-          <h3 className="text-xl font-bold text-white mb-6">Bookings By Status</h3>
+        <div className="bg-card border border-border p-6 rounded-2xl">
+          <h3 className="text-xl font-bold text-foreground mb-6">Bookings By Status</h3>
           <div className="h-72 w-full flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -48,9 +54,15 @@ export function AdminAnalytics() {
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
-                  itemStyle={{ color: '#fff' }}
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--card))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px',
+                    color: 'hsl(var(--foreground))',
+                  }}
+                  itemStyle={{ color: 'hsl(var(--foreground))' }}
+                  labelStyle={{ color: 'hsl(var(--muted-foreground))' }}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -59,7 +71,7 @@ export function AdminAnalytics() {
             {analytics.bookingsByStatus.map((item, index) => (
               <div key={item.status} className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
-                <span className="text-sm text-slate-300 capitalize">{item.status}</span>
+                <span className="text-sm text-foreground capitalize">{item.status}</span>
               </div>
             ))}
           </div>

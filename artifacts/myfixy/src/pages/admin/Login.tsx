@@ -13,7 +13,7 @@ const loginSchema = z.object({
 export function AdminLogin() {
   const [_, setLocation] = useLocation()
   const { mutateAsync: login, isPending } = useAdminLogin()
-  
+
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" }
@@ -26,45 +26,52 @@ export function AdminLogin() {
         setLocation("/admin")
       }
     } catch {
-      alert("Invalid credentials")
+      form.setError("root", { message: "Invalid credentials. Please try again." })
     }
   }
+
+  const inputClass = "w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
-      
-      <div className="w-full max-w-md glass-panel p-8 rounded-3xl relative z-10">
+
+      <div className="w-full max-w-md bg-card border border-border shadow-xl p-8 rounded-3xl relative z-10">
         <div className="flex flex-col items-center mb-8">
           <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center text-primary mb-4">
             <Lock className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Admin Portal</h1>
+          <h1 className="text-2xl font-bold text-foreground">Admin Portal</h1>
           <p className="text-muted-foreground text-sm">Sign in to manage MyFixY</p>
         </div>
 
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Email Address</label>
-            <input 
+            <label className="text-sm font-medium text-foreground">Email Address</label>
+            <input
               {...form.register("email")}
-              className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
               placeholder="admin@myfixy.com"
+              autoComplete="email"
             />
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Password</label>
-            <input 
+            <label className="text-sm font-medium text-foreground">Password</label>
+            <input
               type="password"
               {...form.register("password")}
-              className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className={inputClass}
               placeholder="••••••••"
+              autoComplete="current-password"
             />
           </div>
-          <button 
-            type="submit" 
+          {form.formState.errors.root && (
+            <p className="text-destructive text-sm bg-destructive/10 px-4 py-3 rounded-xl">{form.formState.errors.root.message}</p>
+          )}
+          <button
+            type="submit"
             disabled={isPending}
-            className="w-full py-3.5 rounded-xl font-bold bg-primary text-white hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center"
+            className="w-full py-3.5 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center"
           >
             {isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : "Secure Login"}
           </button>

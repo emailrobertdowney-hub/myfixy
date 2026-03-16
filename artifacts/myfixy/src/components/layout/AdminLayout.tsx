@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import {
   LayoutDashboard, Calendar, MessageSquare,
   Briefcase, Package, BarChart3, Terminal, LogOut, Loader2,
-  Menu, X
+  Menu
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -31,7 +31,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     }
   }, [isLoading, isError, user, setLocation])
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false)
   }, [location])
@@ -53,15 +52,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   const SidebarContent = () => (
     <>
-      {/* Logo */}
-      <div className="p-6 border-b border-white/5">
+      <div className="p-6 border-b border-border">
         <Link href="/admin" className="flex items-center gap-2">
           <img src="/logo.png" alt="MyFixY" className="h-12 w-auto object-contain" />
         </Link>
         <p className="text-xs text-muted-foreground mt-2 font-medium uppercase tracking-wider">Admin Panel</p>
       </div>
 
-      {/* Nav links */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {ADMIN_LINKS.map((link) => {
           const Icon = link.icon
@@ -76,7 +73,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
                 isActive
                   ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-white/5 hover:text-white"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <Icon className={cn("w-5 h-5 flex-shrink-0", isActive ? "text-primary" : "text-muted-foreground")} />
@@ -86,11 +83,10 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-      {/* User + Logout */}
-      <div className="p-4 border-t border-white/5">
-        <div className="px-3 py-3 mb-2 bg-white/5 rounded-lg">
+      <div className="p-4 border-t border-border">
+        <div className="px-3 py-3 mb-2 bg-muted/50 rounded-lg">
           <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Logged in as</p>
-          <p className="text-sm font-semibold truncate text-white">{user.email}</p>
+          <p className="text-sm font-semibold truncate text-foreground">{user.email}</p>
         </div>
         <button
           onClick={handleLogout}
@@ -107,16 +103,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex bg-background text-foreground">
 
-      {/* Desktop Sidebar */}
-      <aside className="w-64 border-r border-white/5 bg-card hidden md:flex flex-col flex-shrink-0">
+      <aside className="w-64 border-r border-border bg-card hidden md:flex flex-col flex-shrink-0">
         <SidebarContent />
       </aside>
 
-      {/* Mobile Overlay Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -124,13 +117,12 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               onClick={() => setMobileOpen(false)}
               className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
             />
-            {/* Drawer */}
             <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 300 }}
-              className="fixed left-0 top-0 bottom-0 z-50 w-72 bg-card border-r border-white/10 flex flex-col md:hidden shadow-2xl"
+              className="fixed left-0 top-0 bottom-0 z-50 w-72 bg-card border-r border-border flex flex-col md:hidden shadow-2xl"
             >
               <SidebarContent />
             </motion.aside>
@@ -138,19 +130,17 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         )}
       </AnimatePresence>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Mobile Header */}
-        <header className="h-14 border-b border-white/5 bg-card/80 backdrop-blur-sm flex items-center justify-between px-4 md:hidden sticky top-0 z-30">
+        <header className="h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4 md:hidden sticky top-0 z-30">
           <button
             onClick={() => setMobileOpen(true)}
-            className="p-2 rounded-lg text-muted-foreground hover:text-white hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
           </button>
           <img src="/logo.png" alt="MyFixY" className="h-7 w-auto object-contain" />
-          <div className="w-9" /> {/* spacer to centre logo */}
+          <div className="w-9" />
         </header>
 
         <div className="flex-1 overflow-auto p-4 md:p-8">
