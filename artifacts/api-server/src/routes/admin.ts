@@ -143,6 +143,23 @@ router.get("/admin/messages", requireAdmin, async (_req, res) => {
   }
 });
 
+// PATCH /admin/messages/:id — mark as read/unread
+router.patch("/admin/messages/:id", requireAdmin, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const { read } = req.body as { read?: boolean };
+    if (typeof read !== "boolean") {
+      res.status(400).json({ error: "Field 'read' (boolean) is required" });
+      return;
+    }
+    const [updated] = await db.update(messagesTable).set({ read }).where(eq(messagesTable.id, id)).returning();
+    if (!updated) { res.status(404).json({ error: "Message not found" }); return; }
+    res.json({ id: updated.id, name: updated.name, email: updated.email, message: updated.message, read: updated.read, createdAt: updated.createdAt.toISOString() });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to update message" });
+  }
+});
+
 // GET /admin/services
 router.get("/admin/services", requireAdmin, async (_req, res) => {
   try {
