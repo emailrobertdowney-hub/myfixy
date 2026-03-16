@@ -21,21 +21,25 @@ const VALUES = [
     icon: Lightbulb,
     title: "Innovation First",
     desc: "We embrace emerging technology without recklessness — every decision is grounded in measurable business impact.",
+    img: "service-automation-ai.png",
   },
   {
     icon: Handshake,
     title: "True Partnership",
     desc: "We embed ourselves in your team, align with your goals, and hold ourselves accountable for your outcomes.",
+    img: "service-product-design.png",
   },
   {
     icon: ShieldCheck,
     title: "Uncompromising Quality",
     desc: "Every line of code and every pixel passes rigorous standards before it reaches your users.",
+    img: "service-security-compliance.png",
   },
   {
     icon: Zap,
     title: "Speed with Substance",
     desc: "We move fast — but never at the cost of reliability, security, or scalability.",
+    img: "service-product-engineering.png",
   },
 ]
 
@@ -49,8 +53,8 @@ export function About() {
           alt="About MyFixY"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
         <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -179,13 +183,21 @@ export function About() {
               <motion.div
                 key={v.title}
                 {...fade(i * 0.08)}
-                className="bg-background border border-border rounded-2xl p-8 hover:border-primary/40 transition-colors group"
+                className="relative rounded-2xl overflow-hidden h-64 group"
               >
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary/20 transition-colors">
-                  <v.icon className="w-5 h-5" />
+                <img
+                  src={`${import.meta.env.BASE_URL}images/${v.img}`}
+                  alt={v.title}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/30" />
+                <div className="absolute inset-0 p-7 flex flex-col justify-end">
+                  <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary mb-3">
+                    <v.icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-display font-bold text-white mb-1.5">{v.title}</h3>
+                  <p className="text-white/65 text-sm leading-relaxed">{v.desc}</p>
                 </div>
-                <h3 className="text-lg font-display font-bold text-foreground mb-2">{v.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{v.desc}</p>
               </motion.div>
             ))}
           </div>
