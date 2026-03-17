@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <!-- Inline theme script: runs before React to prevent flash of wrong theme -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('myfixy-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.classList.add(theme);
+        } catch(e) {}
+      })();
+    </script>
     <title>MyFixY — Build Smarter Digital Systems</title>
     <meta name="description" content="MyFixY helps businesses and creators build digital platforms, automate operations, and scale with modern software architecture. Custom software engineering, product design, and automation." />
     <meta name="keywords" content="software development, web development, app development, digital solutions, automation, product design, MyFixY" />
