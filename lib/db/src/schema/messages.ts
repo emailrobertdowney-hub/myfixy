@@ -1,4 +1,4 @@
-import { pgTable, serial, text, boolean, timestamp } from "drizzle-orm/pg-core";
+import { boolean, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -7,10 +7,15 @@ export const messagesTable = pgTable("messages", {
   name: text("name").notNull(),
   email: text("email").notNull(),
   message: text("message").notNull(),
-  read: boolean("read").notNull().default(false),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
+  read: boolean("read").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-export const insertMessageSchema = createInsertSchema(messagesTable).omit({ id: true, createdAt: true, read: true });
-export type InsertMessage = z.infer<typeof insertMessageSchema>;
-export type Message = typeof messagesTable.$inferSelect;
+export const insertMessageSchema = createInsertSchema(messagesTable).omit({
+  id: true,
+  read: true,
+  createdAt: true,
+});
+
+export type ContactMessage = typeof messagesTable.$inferSelect;
+export type InsertContactMessage = z.infer<typeof insertMessageSchema>;

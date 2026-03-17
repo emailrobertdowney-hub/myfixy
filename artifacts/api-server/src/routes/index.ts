@@ -6,6 +6,7 @@ import bookingsRouter from "./bookings.js";
 import contactRouter from "./contact.js";
 import analyticsRouter from "./analytics.js";
 import adminRouter from "./admin.js";
+import chatRouter from "./chat.js";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(bookingsRouter);
 router.use(contactRouter);
 router.use(analyticsRouter);
 router.use(adminRouter);
+router.use(chatRouter);
 
 export default router;

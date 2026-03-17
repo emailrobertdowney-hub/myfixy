@@ -4,6 +4,7 @@ import { Footer } from "./Footer"
 import { ScrollToTop } from "../ScrollToTop"
 import { CookieBanner } from "../CookieBanner"
 import { BackToTop } from "../BackToTop"
+import { Chatbot } from "../Chatbot"
 import { motion } from "framer-motion"
 
 export function PublicLayout({ children }: { children: ReactNode }) {
@@ -22,6 +23,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       <Footer />
       <CookieBanner />
       <BackToTop />
+      <Chatbot />
     </div>
   )
 }

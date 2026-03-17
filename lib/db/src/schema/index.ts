@@ -5,3 +5,5 @@ export * from "./bookings";
 export * from "./messages";
 export * from "./analytics";
 export * from "./logs";
+export * from "./conversations";
+export * from "./ai-messages";
