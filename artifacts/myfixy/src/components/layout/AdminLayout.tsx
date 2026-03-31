@@ -22,7 +22,7 @@ const ADMIN_LINKS = [
 export function AdminLayout({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { data: user, isLoading, isError } = useAdminMe({ query: { retry: false } })
+  const { data: user, isLoading, isError } = useAdminMe()
   const logoutMutation = useAdminLogout()
 
   useEffect(() => {

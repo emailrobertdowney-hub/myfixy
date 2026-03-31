@@ -5,9 +5,7 @@ import { ArrowRight, CheckCircle2, Clock, DollarSign, Layers } from "lucide-reac
 
 export function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>()
-  const { data: service, isLoading, isError } = useGetServiceBySlug(slug, {
-    query: { retry: false }
-  })
+  const { data: service, isLoading, isError } = useGetServiceBySlug(slug)
 
   if (isLoading) {
     return (

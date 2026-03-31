@@ -7,7 +7,7 @@ const router = Router();
 const trackEventSchema = z.object({
   eventType: z.string().min(1),
   page: z.string().min(1),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 router.post("/analytics/track", async (req, res) => {

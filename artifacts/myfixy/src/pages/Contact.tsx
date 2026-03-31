@@ -45,9 +45,9 @@ export function Contact() {
             </p>
             <div className="space-y-8">
               {[
-                { icon: Mail, label: "Email Us", value: "hello@myfixy.com" },
-                { icon: Phone, label: "Call Us", value: "+1 (800) 123-4567" },
-                { icon: MapPin, label: "Office", value: "San Francisco, CA" },
+                { icon: Mail, label: "Email Us", value: "myfixyinfo@gmail.com" },
+                { icon: Phone, label: "Call Us", value: "+234 9036011929" },
+                { icon: MapPin, label: "Office", value: "Lagos, NIGERIA" },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-6 p-6 rounded-2xl glass-panel">
                   <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0">

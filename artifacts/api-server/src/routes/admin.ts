@@ -93,7 +93,7 @@ router.get("/admin/bookings", requireAdmin, async (_req, res) => {
 // PATCH /admin/bookings/:id
 router.patch("/admin/bookings/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     const { status } = req.body as { status?: string };
     if (!status) {
       res.status(400).json({ error: "Status required" });
@@ -146,7 +146,7 @@ router.get("/admin/messages", requireAdmin, async (_req, res) => {
 // PATCH /admin/messages/:id — mark as read/unread
 router.patch("/admin/messages/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     const { read } = req.body as { read?: boolean };
     if (typeof read !== "boolean") {
       res.status(400).json({ error: "Field 'read' (boolean) is required" });
@@ -219,7 +219,7 @@ router.post("/admin/services", requireAdmin, async (req, res) => {
 // PATCH /admin/services/:id
 router.patch("/admin/services/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     const parsed = serviceBodySchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: "Validation failed", details: parsed.error.message });
@@ -241,7 +241,7 @@ router.patch("/admin/services/:id", requireAdmin, async (req, res) => {
 // DELETE /admin/services/:id
 router.delete("/admin/services/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     await db.delete(servicesTable).where(eq(servicesTable.id, id));
     res.json({ success: true, message: "Service deleted" });
   } catch (err) {
@@ -286,7 +286,7 @@ router.post("/admin/products", requireAdmin, async (req, res) => {
 // PATCH /admin/products/:id
 router.patch("/admin/products/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     const parsed = productBodySchema.safeParse(req.body);
     if (!parsed.success) { res.status(400).json({ error: "Validation failed", details: parsed.error.message }); return; }
     const [updated] = await db.update(productsTable).set(parsed.data).where(eq(productsTable.id, id)).returning();
@@ -298,7 +298,7 @@ router.patch("/admin/products/:id", requireAdmin, async (req, res) => {
 // DELETE /admin/products/:id
 router.delete("/admin/products/:id", requireAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
     await db.delete(productsTable).where(eq(productsTable.id, id));
     res.json({ success: true, message: "Product deleted" });
   } catch (err) { res.status(500).json({ error: "Failed to delete product" }); }

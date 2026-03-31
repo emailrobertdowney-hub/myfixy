@@ -5,7 +5,7 @@ import { useGetServices } from "@workspace/api-client-react"
 
 export function Home() {
   const { data: services } = useGetServices()
-  const featuredServices = services?.filter(s => s.featured).slice(0, 3) || []
+  const featuredServices = Array.isArray(services) ? services?.filter(s => s.featured).slice(0, 3) || [] : []
 
   return (
     <div>
@@ -13,7 +13,7 @@ export function Home() {
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+            src="/images/hero-bg.png"
             alt="Hero Background"
             className="w-full h-full object-cover opacity-40"
           />

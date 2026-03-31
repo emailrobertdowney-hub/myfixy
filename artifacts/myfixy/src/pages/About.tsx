@@ -70,7 +70,7 @@ export function About() {
       {/* ── Hero ── */}
       <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
         <img
-          src={`${import.meta.env.BASE_URL}images/about-hero.png`}
+          src="/images/about-hero.png"
           alt="About MyFixY"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -153,7 +153,7 @@ export function About() {
             {/* Card 1 — Innovation First */}
             <motion.div {...fade(0.05)} className="relative rounded-3xl overflow-hidden h-80 group">
               <img
-                src={`${import.meta.env.BASE_URL}images/service-systems-architecture.png`}
+                src="/images/service-systems-architecture.png"
                 alt="Innovation"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -172,7 +172,7 @@ export function About() {
             {/* Card 2 — Client Partnership */}
             <motion.div {...fade(0.1)} className="relative rounded-3xl overflow-hidden h-80 group">
               <img
-                src={`${import.meta.env.BASE_URL}images/service-app-development.png`}
+                src="/images/service-app-development.png"
                 alt="Partnership"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

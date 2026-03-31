@@ -1,0 +1,7 @@
+[build]
+  base = "artifacts/myfixy"
+  command = "pnpm build"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "24"

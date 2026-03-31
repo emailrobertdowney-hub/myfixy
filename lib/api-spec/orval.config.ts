@@ -33,6 +33,9 @@ export default defineConfig({
         fetch: {
           includeHttpResponseReturnType: false,
         },
+        query: {
+          exportQueryKey: false,
+        },
         mutator: {
           path: path.resolve(apiClientReactSrc, "custom-fetch.ts"),
           name: "customFetch",

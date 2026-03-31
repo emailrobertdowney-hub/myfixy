@@ -47,7 +47,7 @@ export function TermsOfService() {
             <Section title="4. Payment Terms">
               <p>Unless otherwise stated in your service agreement:</p>
               <ul>
-                <li>A deposit of 50% of the project fee is due before work commences.</li>
+                <li>A deposit of 70% of the project fee is due before work commences.</li>
                 <li>The remaining balance is due upon delivery of the final deliverables or as specified in milestone-based agreements.</li>
                 <li>Invoices are payable within 14 days of the invoice date.</li>
                 <li>Overdue payments accrue interest at 1.5% per month.</li>

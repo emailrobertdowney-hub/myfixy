@@ -38,7 +38,7 @@ export function Chatbot() {
 
   const getOrCreateConversation = useCallback(async (): Promise<number> => {
     if (convId) return convId
-    const res = await fetch("/api/chat/conversations", {
+    const res = await fetch("/api/conversations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title: "Website Chat" }),
@@ -66,14 +66,16 @@ export function Chatbot() {
       const abort = new AbortController()
       abortRef.current = abort
 
-      const res = await fetch(`/api/chat/conversations/${id}/messages`, {
+      const res = await fetch(`/api/conversations/${id}/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: text }),
         signal: abort.signal,
       })
 
-      if (!res.ok || !res.body) throw new Error("Stream failed")
+      if (!res.ok || !res.body) {
+        throw new Error(`HTTP ${res.status}: Chat service unavailable. Please try again later or contact us for immediate assistance.`)
+      }
 
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
@@ -102,10 +104,11 @@ export function Chatbot() {
         }
       }
     } catch (err: unknown) {
+      const errorMsg = err instanceof Error ? err.message : "An unexpected error occurred"
       if (err instanceof Error && err.name !== "AbortError") {
         setMessages(prev => prev.map(m =>
           m.id === botMsgId
-            ? { ...m, content: "Sorry, something went wrong. Please try again.", streaming: false }
+            ? { ...m, content: `Sorry, I'm currently unavailable. ${errorMsg}. Please use the Contact or Book Service pages to reach our team.`, streaming: false }
             : m
         ))
       }
